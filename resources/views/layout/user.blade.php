@@ -52,7 +52,7 @@
 						</div>
 					</div><!--- END Col -->
 					
-					<div class="col-60 d-flex text-center align-self-center justify-content-center">
+					<div class="col-20 d-none d-xl-block text-end align-self-center">
 						<nav id="main-menu">
 							<ul>							  
 								<li><a href="{{ route('user.beranda') }}">Home</a></li>
@@ -103,7 +103,12 @@
 							<ul>
 								<li><a href="{{ route('user.beranda') }}">Home</a></li>
 								<li><a href="{{ route('user.katalog-buku') }}">Katalog Buku</a></li>
-								<li><a href="{{ route('admin.dashboard') }}">Admin</a></li>
+								@auth
+									@if (Auth::user()->isAdmin())
+										<li><a href="{{ route('admin.dashboard') }}">Admin</a></li>
+									@endif
+								@endauth
+
 							</ul>
 						</div>
 					</div><!--- END COL -->	
